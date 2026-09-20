@@ -17,6 +17,10 @@ node server.js
 
 Then open <http://localhost:7777>. Node 18 or newer. **No `npm install` — there are no dependencies.**
 
+Deploying it somewhere? Read [DEPLOY.md](DEPLOY.md) — it needs a real process and a
+writable disk, which rules serverless out, and it needs `SPIDER_PASSWORD` set before it
+faces the internet.
+
 ---
 
 ## Keys

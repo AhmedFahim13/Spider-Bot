@@ -1,0 +1,34 @@
+# Render blueprint. Import at dashboard.render.com → New → Blueprint.
+#
+# The disk below is what keeps the corpus between restarts, and disks are a
+# PAID feature on Render. On the free instance type, comment the `disk:` block
+# and the DATA_DIR variable out — everything still runs, but the corpus and the
+# page cache reset whenever the instance sleeps or redeploys.
+
+services:
+  - type: web
+    name: spider-bot
+    runtime: node
+    plan: starter            # `free` works too — see the note above about disks
+    buildCommand: ""         # zero dependencies, nothing to build
+    startCommand: node server.js
+    healthCheckPath: /api/state
+    autoDeploy: true
+
+    disk:
+      name: corpus
+      mountPath: /data
+      sizeGB: 1
+
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      # sync:false means "prompt me for this, never store it in git"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: JINA_API_KEY
+        sync: false
+      - key: SPIDER_PASSWORD
+        sync: false          # required — without it the URL is an open faucet
