@@ -1,0 +1,11 @@
+# Secrets. Never commit these.
+config.json
+.env
+.env.local
+
+# Corpus and cached pages — machine-local, can be large, rebuilds itself.
+data/
+
+node_modules/
+.DS_Store
+*.log
